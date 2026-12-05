@@ -928,6 +928,23 @@
       line-height: 1.7;
     }
 
+    .visit-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .visit-counter img {
+      display: block;
+      width: auto;
+      height: 16px;
+      max-width: 110px;
+    }
+
     .back-to-top {
       color: var(--muted);
     }
@@ -1746,6 +1763,7 @@
         </div>
         <footer>
           <p class="copyright">© 2026 Marciel Alberto Gomes. Todos os direitos reservados. O código-fonte e o conteúdo deste portfólio são destinados exclusivamente para consulta profissional e recrutamento. É proibida a cópia, reprodução ou redistribuição sem autorização prévia.</p>
+          <span class="visit-counter"><span>Acessos:</span> <img id="visit-count" alt="Contador de acessos"></span>
           <a class="back-to-top" href="#inicio">Voltar ao início ↑</a>
         </footer>
       </div>
@@ -1910,6 +1928,7 @@
         "Enviar e-mail": "Email me",
         "Baixar currículo em PDF": "Download Résumé in PDF",
         "Feito para a web.": "Made for the web.",
+        "Acessos:": "Visits:",
         "© 2026 Marciel Alberto Gomes. Todos os direitos reservados. O código-fonte e o conteúdo deste portfólio são destinados exclusivamente para consulta profissional e recrutamento. É proibida a cópia, reprodução ou redistribuição sem autorização prévia.": "© 2026 Marciel Alberto Gomes. All rights reserved. The source code and content of this portfolio are intended exclusively for professional reference and recruitment. Copying, reproduction, or redistribution without prior authorization is prohibited.",
         "Voltar ao início ↑": "Back to top ↑"
       };
@@ -1987,6 +2006,10 @@
         document.querySelectorAll(".awards").forEach((awards) => {
           awards.setAttribute("aria-label", isEnglish ? "Recognition" : "Reconhecimentos");
         });
+        const visitCount = document.getElementById("visit-count");
+        if (visitCount) {
+          visitCount.alt = isEnglish ? "Visit count" : "Contador de acessos";
+        }
         languageButton.textContent = isEnglish ? "PT" : "EN";
         languageButton.setAttribute("aria-label", isEnglish ? "Mudar para português" : "Switch to English");
         languageButton.title = isEnglish ? "Mudar para português" : "Switch to English";
@@ -2070,6 +2093,11 @@
 
       if (year) {
         year.textContent = String(new Date().getFullYear());
+      }
+
+      const visitCount = document.getElementById("visit-count");
+      if (visitCount) {
+        visitCount.src = `https://api.visitorbadge.io/api/visitors?path=marcielgomes.github.io%2Fcurriculo&label=%20&countColor=%237a9f45&style=flat&cache=${Date.now()}`;
       }
     })();
     // Animação suave dos contadores de impacto
